@@ -1,7 +1,17 @@
 import React from "react";
+import { FooterS } from "./Style/Footer";
 
 const Footer = () => {
-  return <footer>footer</footer>;
+  return (
+    <FooterS>
+      <p>Explore the wizard world.</p>
+      <div>
+        <img src="" alt="" />
+        <img src="" alt="" />
+        <img src="" alt="" />
+      </div>
+    </FooterS>
+  );
 };
 
 export default Footer;
