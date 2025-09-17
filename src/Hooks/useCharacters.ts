@@ -27,8 +27,8 @@ interface ICharacter {
 const useCharacters = (page: number) => {
   const [characters, setCharacters] = useState<ICharacter[]>([]);
 
-  const last = page * 9;
-  const first = last - 9;
+  const last = page * 12;
+  const first = last - 12;
 
   useEffect(() => {
     api.get("/characters").then((res) => {

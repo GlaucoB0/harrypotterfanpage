@@ -1,15 +1,18 @@
 import React from "react";
-import { FooterS } from "./Style/Footer";
+import { FooterS, InfoContainer, SocialMedia, TopInfo } from "./Style/Footer";
 
 const Footer = () => {
   return (
     <FooterS>
-      <p>Explore the wizard world.</p>
-      <div>
-        <img src="" alt="" />
-        <img src="" alt="" />
-        <img src="" alt="" />
-      </div>
+      <TopInfo>
+        <h1>Hogwarts Legends</h1>
+        <h1>Feito por <a href="https://linkedin.com/in/glaucombs">{'</GlaucoB0>'}</a></h1>
+      </TopInfo>
+      <InfoContainer>
+        <SocialMedia src="/linkedin.png"/>
+        <SocialMedia src="/github.png" />
+        <SocialMedia src="/instagram.png" />
+      </InfoContainer>
     </FooterS>
   );
 };

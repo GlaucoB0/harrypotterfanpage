@@ -1,48 +1,61 @@
-import React from "react";
+import React, { useState } from "react";
 import {
+  Characters,
+  ChartacterCard,
   Container,
-  ContainerInfos,
+  ContainerCharacters,
+  ImgCharacter,
+  ImgHouse,
   ImgMain,
+  InfoCh,
+  SearchInput,
   TextCard,
   TitleCard,
 } from "./Style/Home";
-import iconHarry from "../../images/icons/icon-harry.png";
-import housesIcon from "../../images/houses/allHouses.png";
 import Button from "../../Components/Button/Button";
-import Card from "../../Components/Card/Card";
+import useCharacters from "../../Hooks/useCharacters";
 
 const Home = () => {
+  const [page, setPage] = useState(1);
+
+  const data = useCharacters(page);
+
   return (
     <Container>
       <ImgMain>
-        <TitleCard>WELCOME, WIZARD!</TitleCard>
-        <TitleCard>HARRY POTTER</TitleCard>
-        <TextCard>Explore the world of Harry Potter</TextCard>
+        <TitleCard>Hogwarts Legends</TitleCard>
+        <TextCard>
+          Discover all characters from the Harry Potter universe.
+        </TextCard>
         <Button
           onClick={() => {
             window.location.href = "/characters";
           }}
         >
-          View All Characters
+          Explore The Characters
         </Button>
       </ImgMain>
 
-      <ContainerInfos>
-        <Card
-          type={1}
-          iconUp={iconHarry}
-          title="Discover Heroes & Villains"
-          text="Uncover the stories, traits, and house affications of your favorite
-            witches."
-        />
-        <Card
-          type={1}
-          iconUp={housesIcon}
-          title="Discover Heroes & Villains"
-          text="Learn about the houses of Hogwarts: Gryffindor, Hufflepuff,
-            Ravenclaw, and Slytherin."
-        />
-      </ContainerInfos>
+      <ContainerCharacters>
+        <p>Character Page</p>
+        <SearchInput placeholder="Search..." />
+        <Characters>
+          {data ? (
+            data.map((ch) => (
+              <ChartacterCard>
+                <ImgCharacter src={ch.image} alt="" />
+                <p>{ch.name}</p>
+                <InfoCh>
+                  <ImgHouse src={`/${ch.house.toLowerCase()}.png`}/>
+                  <p style={{color: "GrayText"}}>{ch.house}</p>
+                </InfoCh>
+              </ChartacterCard>
+            ))
+          ) : (
+            <div>loading...</div>
+          )}
+        </Characters>
+      </ContainerCharacters>
     </Container>
   );
 };
