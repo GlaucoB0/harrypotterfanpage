@@ -30,4 +30,8 @@ export const SocialMedia = styled.img`
   background-color: black;
   padding: 5px;
   border-radius: 8px;
+  cursor: pointer;
+  &:hover{
+    background-color: #490000ff;
+  }
 `;

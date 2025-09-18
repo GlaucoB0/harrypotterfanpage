@@ -24,7 +24,7 @@ interface ICharacter {
   yearOfBirth: number;
 }
 
-const useCharacters = (page: number) => {
+export const useCharacters = (page: number) => {
   const [characters, setCharacters] = useState<ICharacter[]>([]);
 
   const last = page * 12;
@@ -42,4 +42,3 @@ const useCharacters = (page: number) => {
   return characters;
 };
 
-export default useCharacters;

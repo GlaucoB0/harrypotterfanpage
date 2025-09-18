@@ -54,7 +54,14 @@ export const ChartacterCard = styled.div`
   flex-direction: column;
   align-items: center;
   width: 170px;
+  padding: 10px;
+  border-radius: 12px;
   gap: 10px;
+  &:hover{
+    background-color: #d3d3d3ff;
+    cursor: pointer;
+    box-shadow: 5px 5px 5px #8b8b8bff;
+  }
 `
 
 export const ImgCharacter = styled.img`

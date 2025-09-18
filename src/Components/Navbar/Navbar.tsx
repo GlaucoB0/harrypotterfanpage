@@ -8,15 +8,6 @@ const Navbar = () => {
       <Link style={{ textDecoration: "none", color: "white" }} to={"/"}>
         Home
       </Link>
-      <Link
-        style={{ textDecoration: "none", color: "white" }}
-        to={"/characters"}
-      >
-        Characters
-      </Link>
-      <Link style={{ textDecoration: "none", color: "white" }} to={"/houses"}>
-        Houses
-      </Link>
       <Link style={{ textDecoration: "none", color: "white" }} to={"/contact"}>
         Contact
       </Link>

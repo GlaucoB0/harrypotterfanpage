@@ -2,11 +2,16 @@
   padding: 0;
   margin: 0;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  transition: 0.2s;
 }
 
 h1 {
   font-family: 'Lora';
   font-size: 30px;
+}
+
+a{
+  text-decoration: none;
 }
 
 body{

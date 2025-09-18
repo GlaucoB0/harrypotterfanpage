@@ -13,7 +13,8 @@ import {
   TitleCard,
 } from "./Style/Home";
 import Button from "../../Components/Button/Button";
-import useCharacters from "../../Hooks/useCharacters";
+import {useCharacters} from "../../Hooks/useCharacters";
+import Pagination from "../../Components/Pagination/Pagination";
 
 const Home = () => {
   const [page, setPage] = useState(1);
@@ -29,7 +30,7 @@ const Home = () => {
         </TextCard>
         <Button
           onClick={() => {
-            window.location.href = "/characters";
+            window.location.href = "#characters";
           }}
         >
           Explore The Characters
@@ -37,8 +38,8 @@ const Home = () => {
       </ImgMain>
 
       <ContainerCharacters>
-        <p>Character Page</p>
-        <SearchInput placeholder="Search..." />
+        <p id="characters">Character Page</p>
+        <SearchInput disabled placeholder="Search comming soon..." />
         <Characters>
           {data ? (
             data.map((ch) => (
@@ -55,6 +56,7 @@ const Home = () => {
             <div>loading...</div>
           )}
         </Characters>
+        <Pagination setPage={setPage} page={page}/>
       </ContainerCharacters>
     </Container>
   );
